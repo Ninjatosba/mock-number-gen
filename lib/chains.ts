@@ -1,13 +1,12 @@
 import { base, baseSepolia } from "wagmi/chains";
 
 /**
- * Get the appropriate Base chain based on environment configuration
- * Set NEXT_PUBLIC_USE_TESTNET=true to use Base Sepolia testnet
- * Set NEXT_PUBLIC_USE_TESTNET=false or omit to use Base mainnet
+ * Get the appropriate Base chain based on runtime configuration
+ * @param useTestnet - Override environment setting with runtime value
  */
-export const getBaseChain = () => {
-    const useTestnet = process.env.NEXT_PUBLIC_USE_TESTNET === "true";
-    return useTestnet ? baseSepolia : base;
+export const getBaseChain = (useTestnet?: boolean) => {
+    const shouldUseTestnet = useTestnet ?? (process.env.NEXT_PUBLIC_USE_TESTNET === "true");
+    return shouldUseTestnet ? baseSepolia : base;
 };
 
 /**

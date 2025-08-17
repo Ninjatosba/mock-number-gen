@@ -164,12 +164,28 @@ export function Home({ setActiveTab }: HomeProps) {
         <p className="text-[var(--app-foreground-muted)] mb-4">
           This is a minimalistic Mini App built with OnchainKit components.
         </p>
-        <Button
-          onClick={() => setActiveTab("features")}
-          icon={<Icon name="arrow-right" size="sm" />}
-        >
-          Explore Features
-        </Button>
+        <div className="space-y-2">
+          <Button
+            onClick={() => setActiveTab("features")}
+            icon={<Icon name="arrow-right" size="sm" />}
+          >
+            Explore Features
+          </Button>
+          <Button
+            onClick={() => setActiveTab("pow")}
+            variant="secondary"
+            icon={<Icon name="star" size="sm" />}
+          >
+            Try Proof of Work
+          </Button>
+          <Button
+            onClick={() => setActiveTab("prime-game")}
+            variant="secondary"
+            icon={<Icon name="check" size="sm" />}
+          >
+            Prime Number Game
+          </Button>
+        </div>
       </Card>
 
       <TodoList />

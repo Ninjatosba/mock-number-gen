@@ -2,13 +2,15 @@
 
 import { type ReactNode } from "react";
 import { MiniKitProvider } from "@coinbase/onchainkit/minikit";
-import { getBaseChain } from "@/lib/chains";
+import { NetworkProvider, useNetwork } from "./context/NetworkContext";
 
-export function Providers(props: { children: ReactNode }) {
+function MiniKitWrapper({ children }: { children: ReactNode }) {
+  const { currentChain } = useNetwork();
+  
   return (
     <MiniKitProvider
       apiKey={process.env.NEXT_PUBLIC_ONCHAINKIT_API_KEY}
-      chain={getBaseChain()}
+      chain={currentChain}
       config={{
         appearance: {
           mode: "auto",
@@ -18,7 +20,17 @@ export function Providers(props: { children: ReactNode }) {
         },
       }}
     >
-      {props.children}
+      {children}
     </MiniKitProvider>
+  );
+}
+
+export function Providers(props: { children: ReactNode }) {
+  return (
+    <NetworkProvider>
+      <MiniKitWrapper>
+        {props.children}
+      </MiniKitWrapper>
+    </NetworkProvider>
   );
 }
